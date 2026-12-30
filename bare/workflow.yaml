@@ -1,7 +1,10 @@
 name: bare
 steps:
+  - name: prepare
+    run: |
+      printf 'workspace ready\n' > WORKSPACE.txt
   - name: run
-    instructions: |
+    prompt: |
       Complete the requested work in the current workspace. Inspect the code
       and existing tests, make the smallest correct change, run the relevant
       tests, and leave the workspace with a clear summary. Ask for clarification

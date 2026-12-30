@@ -67,15 +67,19 @@ Each workflow directory contains:
 ```yaml
 name: example
 steps:
-  - name: first
-    instructions: Do the first part of the work.
+  - name: prepare
+    run: |
+      printf 'workspace ready\n' > WORKSPACE.txt
   - name: second
-    instructions: Do the next part, using the workspace files from the first.
+    prompt: Do the next part, using the workspace files from the first.
 ```
 
-Steps use the same `name`, `instructions`, and optional `tags` fields as local
-`workflows.yaml` definitions. Associated files stay in the cached bundle; they
-are not automatically copied into an item's workspace.
+Steps use the same `name`, `prompt` or multiline `run`, and optional `tags`
+fields as local `workflows.yaml` definitions. A step declares exactly one of
+`prompt` or `run`; shell commands use POSIX `/bin/sh -c`. Shell steps receive
+only non-secret `SPINLOOP_*` workflow metadata, never credentials or the
+factory environment. Associated files stay in the cached bundle; they are not
+automatically copied into an item's workspace.
 
 ## Included workflows
 
@@ -83,7 +87,7 @@ are not automatically copied into an item's workspace.
 | --- | --- | --- |
 | `openspec` | propose, apply, archive | Plan, implement, and archive an OpenSpec change |
 | `design-build-review` | design, implement, review | Design a change, build it with tests, and review it |
-| `bare` | run | Complete one focused task without extra phases |
+| `bare` | prepare, run | Prepare the workspace, then complete one focused task without extra phases |
 | `bmad` | analyse, plan, implement, review | A BMAD-inspired discovery and delivery sequence |
 
 Pulled workflows are stored beneath spinloop's resolved config directory under

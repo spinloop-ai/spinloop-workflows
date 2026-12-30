@@ -1,18 +1,18 @@
 name: design-build-review
 steps:
   - name: design
-    instructions: |
+    prompt: |
       Work in the current workspace. Read the request and relevant code, then
       write DESIGN.md with the goals, non-goals, proposed behaviour, architecture,
       compatibility constraints, and verification plan. Do not implement yet.
   - name: implement
-    instructions: |
+    prompt: |
       Implement DESIGN.md in the current workspace. Follow the repository's
       conventions, keep the change focused, add meaningful tests, and run the
       relevant test and formatting checks. Record any design deviation in
       DESIGN.md rather than silently changing the plan.
   - name: review
-    instructions: |
+    prompt: |
       Review the implementation against DESIGN.md and the request. Run the
       relevant tests, fix any gaps you find, and write REVIEW.md summarising
       what was checked, what changed, and any remaining risks.
