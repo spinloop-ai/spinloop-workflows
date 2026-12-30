@@ -57,8 +57,8 @@ missing workflow into its cache and runs the steps like a local workflow:
 ```
 
 Existing local names from `workflows.yaml` continue to work unchanged. See the
-[spinloop workflow guide](https://docs.spinloop.ai/guides/workflows.html) and
-[command reference](https://docs.spinloop.ai/commands/workflow.html) for details.
+[spinloop workflow guide](https://docs.spinloop.ai/guides/workflows/) and
+[command reference](https://docs.spinloop.ai/commands/workflow/) for details.
 
 ## Bundle format
 
