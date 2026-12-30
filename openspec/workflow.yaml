@@ -1,0 +1,21 @@
+name: openspec
+steps:
+  - name: propose
+    instructions: |
+      Work in the current workspace. Read the repository's OpenSpec context and
+      existing specs. Draft a complete proposal for the requested change:
+      proposal.md, delta specs, design.md when needed, and tasks.md. Validate
+      the change with `openspec validate <change> --strict`. Do not implement
+      the change yet; leave the planning artifacts ready for review.
+  - name: apply
+    instructions: |
+      Implement the approved OpenSpec change in the current workspace. Read
+      `openspec instructions apply <change> --json`, complete each tracked task,
+      and run the relevant Go tests and formatting checks. Mark tasks complete
+      only when verified. Do not archive the change.
+  - name: archive
+    instructions: |
+      After implementation and review are complete, archive the OpenSpec
+      change with its delta specs synced into `openspec/specs/`. Run
+      `openspec validate --all` and the project's test suite. Leave a clear
+      summary of the archived change and any follow-up work.

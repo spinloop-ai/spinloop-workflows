@@ -1,0 +1,8 @@
+name: bare
+steps:
+  - name: run
+    instructions: |
+      Complete the requested work in the current workspace. Inspect the code
+      and existing tests, make the smallest correct change, run the relevant
+      tests, and leave the workspace with a clear summary. Ask for clarification
+      only when the request is genuinely ambiguous.

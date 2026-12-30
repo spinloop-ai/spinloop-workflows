@@ -1,0 +1,19 @@
+name: bmad
+steps:
+  - name: analyse
+    instructions: |
+      Analyse the request and repository using a BMAD-style discovery phase.
+      Write the problem, users, constraints, and open questions to ANALYSIS.md.
+  - name: plan
+    instructions: |
+      Turn ANALYSIS.md into a phased delivery plan in PLAN.md, with tasks,
+      dependencies, validation, and review gates.
+  - name: implement
+    instructions: |
+      Implement PLAN.md in the current workspace, keeping each phase's files
+      and tests up to date. Run relevant tests after each phase.
+  - name: review
+    instructions: |
+      Review the implementation against PLAN.md and ANALYSIS.md. Fix gaps,
+      run the full relevant test suite, and write REVIEW.md with outcomes and
+      remaining risks.
